@@ -1,0 +1,27 @@
+meeting_id,date,start_time,duration_min,course_code,course_name,instructor,attendees,enrolled
+ZM-0901,2026-10-01,09:00,50,CSC 110,Intro to Programming,Dr. Avery Lane,22,25
+ZM-0902,2026-10-01,13:30,75,MTH 210,Statistics I,Prof. Jordan Reyes,27,30
+ZM-0903,2026-10-02,10:00,60,BUS 305,Project Management,Dr. Morgan Ellis,18,20
+ZM-0904,2026-10-05,18:00,50,ENG 101,College Writing,Prof. Casey Nguyen,16,28
+ZM-0905,2026-10-05,14:00,90,NET 240,Networking Fundamentals,Dr. Riley Park,15,18
+ZM-0906,2026-10-06,09:00,50,CSC 110,Intro to Programming,Dr. Avery Lane,23,25
+ZM-0907,2026-10-07,13:30,75,MTH 210,Statistics I,Prof. Jordan Reyes,0,30
+ZM-0908,2026-10-08,10:00,60,BUS 305,Project Management,Dr. Morgan Ellis,17,20
+ZM-0909,2026-10-08,18:00,50,ENG 101,College Writing,Prof. Casey Nguyen,15,28
+ZM-0910,2026-10-09,14:00,150,NET 240,Networking Fundamentals,Dr. Riley Park,16,18
+ZM-0911,2026-10-12,09:00,50,CSC 110,Intro to Programming,Dr. Avery Lane,24,25
+ZM-0912,2026-10-13,13:30,75,MTH 210,Statistics I,Prof. Jordan Reyes,26,30
+ZM-0913,2026-10-14,18:00,50,ENG 101,College Writing,Prof. Casey Nguyen,16,28
+ZM-0914,2026-10-15,10:00,60,BUS 305,Project Management,Dr. Morgan Ellis,19,20
+ZM-0915,2026-10-15,14:00,90,NET 240,Networking Fundamentals,Dr. Riley Park,17,18
+ZM-0916,2026-10-16,09:00,50,CSC 110,Intro to Programming,Dr. Avery Lane,21,25
+ZM-0917,2026-10-20,13:30,75,MTH 210,Statistics I,Prof. Jordan Reyes,28,30
+ZM-0918,2026-10-21,18:00,50,ENG 101,College Writing,Prof. Casey Nguyen,15,28
+ZM-0919,2026-10-22,10:00,60,BUS 305,Project Management,Dr. Morgan Ellis,16,20
+ZM-0920,2026-10-22,14:00,90,NET 240,Networking Fundamentals,Dr. Riley Park,16,18
+ZM-0921,2026-10-23,09:00,50,CSC 110,Intro to Programming,Dr. Avery Lane,22,25
+ZM-0922,2026-10-26,13:30,75,MTH 210,Statistics I,Prof. Jordan Reyes,25,30
+ZM-0923,2026-10-28,18:00,50,ENG 101,College Writing,Prof. Casey Nguyen,15,28
+ZM-0924,2026-10-29,10:00,60,BUS 305,Project Management,Dr. Morgan Ellis,18,20
+ZM-0925,2026-10-29,09:00,50,CSC 110,Intro to Programming,Dr. Avery Lane,23,25
+ZM-0926,2026-10-30,13:30,75,MTH 210,Statistics I,Prof. Jordan Reyes,27,30
