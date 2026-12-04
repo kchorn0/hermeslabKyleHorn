@@ -41,8 +41,8 @@ The College Writing class had the lowest attendance, at approximately half of th
 The longest meeting was for MTH 210 Statistics I on 2026-10-07 with a duration of 150 minutes.
 The meeting with no attendees was for MTH 210 Statistics I on 2026-10-07, which had 0 attendees.
 
---- 5. After I asked Hermes to fix lines 3 and 7 ---
-WRONG: instead of fixing the lines, Hermes added 5 more lines repeating the same wrong facts.
+--- 5. After I told Hermes lines 3 and 7 were wrong and asked it to run the script ---
+WRONG: instead of showing the script output, Hermes added 5 more lines repeating the same wrong facts.
 I saved this version as oct_summary_bad_attempt.txt, then had Hermes empty the file and rebuild it.
 
 $ cat /opt/data/reports/zoom_meetings_oct2026_summary.txt
