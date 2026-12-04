@@ -223,6 +223,19 @@ The overall attendance rate decreased from approximately 8 out of 10 in October 
 
 
 ============================================================
+PERSISTENT MEMORY
+============================================================
+$ ls -l /opt/data/memories/ && cat /opt/data/memories/*
+total 4
+-rw------- 1 hermes hermes 75 Dec  2 03:49 MEMORY.md
+-rw-r--r-- 1 hermes hermes  0 Dec  2 03:49 MEMORY.md.lock
+When writing files, always use real line breaks, never the literal text \n.
+
+Saved Dec 2 when I asked Hermes to remember it. It persisted across /reset and
+sessions, but on Dec 4 Hermes still wrote literal \n into the October CSV (Task 1, checks 1-2).
+
+
+============================================================
 LESSONS (for the README)
 ============================================================
 - Hermes often replies "done" or "saved" when the file is wrong, empty, or unchanged,
