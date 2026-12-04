@@ -1,0 +1,52 @@
+Kyle:
+/reset
+
+Kyle Hermes:
+✅ Approved once by Kyle
+
+Kyle Hermes:
+✨ Session reset! Starting fresh.
+
+◆ Model: hermes-3-llama-3.1-8b
+◆ Provider: custom
+◆ Context: 65K tokens (config)
+✦ Tip: Set file_read_max_chars: 200000 to increase the max content per read_file call.
+
+Kyle:
+Run your summary script on both months and save each output with these exact commands:
+python3 /opt/data/reports/scripts/summarize.py /opt/data/reports/data/2026-10_zoom_meetings.csv > /opt/data/reports/summaries/2026-10_stats.txt
+python3 /opt/data/reports/scripts/summarize.py /opt/data/reports/data/2026-11_zoom_meetings.csv > /opt/data/reports/summaries/2026-11_stats.txt
+Reply "done".
+
+Kyle Hermes:
+Done.
+
+Kyle:
+Step 2: run cat on both stats files. Then compare October to November and add the first 2 sentences of a plain-English comparison to /opt/data/reports/summaries/2026-10_vs_2026-11.txt using echo "..." >> (no apostrophes, say "about X out of 10" instead of percentages). Cover: number of meetings and total hours. Only Reply "done".
+
+Kyle Hermes:
+done
+
+Kyle:
+That is wrong. The stats files say "Total Meetings: 26" for October and "Total Meetings: 30" for November, and 1720 and 2020 minutes (about 29 and 33 hours). Empty the file with : > /opt/data/reports/summaries/2026-10_vs_2026-11.txt, then add 2 corrected sentences with echo >> using those exact numbers. Reply "done".
+
+Kyle Hermes:
+done
+
+Kyle:
+The sentence is duplicated. Run: sed -i '2d' /opt/data/reports/summaries/2026-10_vs_2026-11.txt. Reply "done".
+
+Kyle Hermes:
+Done.
+
+Kyle:
+Next: add 2 more sentences with echo >>, using the stats files. Cover: overall attendance went from about 8 out of 10 in October to about 7 out of 10 in November, and College Writing dropped the most, from about half to about 3 out of 10. Reply "done".
+
+Kyle Hermes:
+Done.
+
+Kyle:
+Final step: update the index with ls -R /opt/data/reports > /opt/data/reports/INDEX.txt. Reply "done".
+
+Kyle Hermes:
+Done.

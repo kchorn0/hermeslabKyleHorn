@@ -1,0 +1,15 @@
+Total Meetings: 26
+Total Minutes: 1720
+Total Attendees: 497
+Total Enrolled: 642
+Overall Attendance Rate: 77.41%
+Intro to Programming Average Attendance: 90.00%
+Statistics I Average Attendance: 73.89%
+Project Management Average Attendance: 88.00%
+College Writing Average Attendance: 55.00%
+Networking Fundamentals Average Attendance: 88.89%
+Courses with less than 50% average attendance: 
+Meetings over 120 minutes:
+Meeting ID: ZM-0910, Course Name: Networking Fundamentals, Instructor: Dr. Riley Park, Date: 2026-10-09
+Meetings with 0 attendees:
+Meeting ID: ZM-0907, Course Name: Statistics I, Instructor: Prof. Jordan Reyes, Date: 2026-10-07

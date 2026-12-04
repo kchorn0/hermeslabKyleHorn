@@ -1,0 +1,235 @@
+SSH verification log - Hermes Lab, Kyle Horn
+Each check below was run by me over SSH to verify what Hermes claimed in Telegram.
+Hermes often replied "done" or "saved" - these checks show what was really on the server.
+
+
+============================================================
+TASK 1: October report
+============================================================
+
+--- 1. Count data rows after Hermes said "saved" ---
+WRONG: 0 rows. Hermes said it saved the file, but no row starts on its own line.
+
+$ grep -c "^ZM-" /opt/data/reports/zoom_meetings_oct2026.csv
+0
+
+--- 2. Look at the start of the file ---
+Proof of the bug: the whole file is one line with the literal text \n instead of real line breaks.
+
+$ ls -l /opt/data/reports/zoom_meetings_oct2026.csv; head -c 150 /opt/data/reports/zoom_meetings_oct2026.csv
+-rw------- 1 hermes hermes 2130 Dec  4 02:05 /opt/data/reports/zoom_meetings_oct2026.csv
+meeting_id,date,start_time,duration_min,course_code,course_name,instructor,attendees,enrolled\nZM-0901,2026-10-01,09:00,50,CSC 110,Intro to Programmin
+
+--- 3. After I had Hermes run sed to convert \n to real line breaks ---
+Fixed: 26 rows, which matches the file.
+
+$ grep -c "^ZM-" /opt/data/reports/zoom_meetings_oct2026.csv
+26
+
+--- 4. First full draft of the summary ---
+WRONG: line 3 says about 100 hours (really 1720 min = about 29 hours).
+WRONG: line 7 says the long meeting was Statistics I on Oct 7 (really Networking Fundamentals, Dr. Riley Park, Oct 9).
+Style: line 4 uses a percent instead of "about 8 out of 10". No instructor names.
+
+$ cat /opt/data/reports/zoom_meetings_oct2026_summary.txt
+Report generated for Zoom meetings in October 2026.
+The report includes details of 26 meetings across various courses.
+Total meeting time was approximately 100 hours.
+On average, around 80% of enrolled students attended the meetings.
+No class was held with less than half of the enrolled students attending.
+The College Writing class had the lowest attendance, at approximately half of the enrolled students.
+The longest meeting was for MTH 210 Statistics I on 2026-10-07 with a duration of 150 minutes.
+The meeting with no attendees was for MTH 210 Statistics I on 2026-10-07, which had 0 attendees.
+
+--- 5. After I asked Hermes to fix lines 3 and 7 ---
+WRONG: instead of fixing the lines, Hermes added 5 more lines repeating the same wrong facts.
+I saved this version as oct_summary_bad_attempt.txt, then had Hermes empty the file and rebuild it.
+
+$ cat /opt/data/reports/zoom_meetings_oct2026_summary.txt
+Report generated for Zoom meetings in October 2026.
+The report includes details of 26 meetings across various courses.
+Total meeting time was approximately 100 hours.
+On average, around 80% of enrolled students attended the meetings.
+No class was held with less than half of the enrolled students attending.
+The College Writing class had the lowest attendance, at approximately half of the enrolled students.
+The longest meeting was for MTH 210 Statistics I on 2026-10-07 with a duration of 150 minutes.
+The meeting with no attendees was for MTH 210 Statistics I on 2026-10-07, which had 0 attendees.
+Total number of meetings: 26
+Total duration of meetings: 100 hours
+Average attendance rate: 80%
+Longest meeting: MTH 210 Statistics I on 2026-10-07 with 150 minutes
+Meeting with no attendees: MTH 210 Statistics I on 2026-10-07 with 0 attendees
+
+--- 6. Rebuilt file, first 2 sentences ---
+Correct.
+
+$ cat /opt/data/reports/zoom_meetings_oct2026_summary.txt
+In October 2026 there were 26 Zoom meetings that lasted about 29 hours in total.
+About 8 out of 10 enrolled students showed up.
+
+--- 7. After the last sentence was added ---
+WRONG: the last sentence was added twice (Hermes ran the same command twice).
+
+$ cat /opt/data/reports/zoom_meetings_oct2026_summary.txt
+In October 2026 there were 26 Zoom meetings that lasted about 29 hours in total.
+About 8 out of 10 enrolled students showed up.
+No class had fewer than half of its students show up, but College Writing was lowest at about half.
+Networking Fundamentals with Dr. Riley Park ran long on October 9, at about two and a half hours.
+Nobody joined the Statistics I meeting with Prof. Jordan Reyes on October 7.
+Nobody joined the Statistics I meeting with Prof. Jordan Reyes on October 7.
+
+--- 8. After sed '$d' (delete last line) ---
+WRONG: the delete also ran twice, so both copies were removed.
+
+$ cat /opt/data/reports/zoom_meetings_oct2026_summary.txt
+In October 2026 there were 26 Zoom meetings that lasted about 29 hours in total.
+About 8 out of 10 enrolled students showed up.
+No class had fewer than half of its students show up, but College Writing was lowest at about half.
+Networking Fundamentals with Dr. Riley Park ran long on October 9, at about two and a half hours.
+
+--- 9. Final summary after adding the sentence back once ---
+Correct: 5 sentences, every fact matches the script output.
+
+$ cat /opt/data/reports/zoom_meetings_oct2026_summary.txt
+In October 2026 there were 26 Zoom meetings that lasted about 29 hours in total.
+About 8 out of 10 enrolled students showed up.
+No class had fewer than half of its students show up, but College Writing was lowest at about half.
+Networking Fundamentals with Dr. Riley Park ran long on October 9, at about two and a half hours.
+Nobody joined the Statistics I meeting with Prof. Jordan Reyes on October 7.
+
+
+============================================================
+TASK 2: Organize the reports folder
+============================================================
+
+--- 1. Hermes' plan (reviewed before letting it move anything) ---
+WRONG in the plan: it put oct_summary_bad_attempt.txt in summaries (belongs in archive),
+and listed zoom_meetings_oct2026_summary.txt in two folders at once. I sent a corrected plan.
+
+--- 2. Unexpected leftover file found in Hermes' own listing ---
+An early broken attempt saved with a typo extension (.bt). It also has a wrong fact:
+it says Intro to Programming had low attendance (really College Writing). Moved to archive.
+
+$ cat /opt/data/reports/zoom_meetings_nov2026_summary.bt
+In November 2026, a total of 30 Zoom meetings were conducted, lasting about 2020 minutes in total. Approximately 7 out of 10 enrolled students attended these meetings, resulting in around 517 total attendees. The Intro to Programming course saw a particularly low attendance rate, with about 7 out of 10 students present. On the other hand, courses like Statistics I, Project Management, and Networking Fundamentals had much higher attendance, with about 9 out of 10 students attending. One notable meeting was the Project Management session on November 10th, which lasted over 120 minutes. Additionally, there was a meeting for Intro to Programming on November 4th where no students attended.
+
+--- 3. After step 1 (mkdir) ---
+Correct: 4 folders created.
+
+$ ls -l /opt/data/reports/
+total 44
+drwxr-xr-x 2 hermes hermes 4096 Dec  4 02:21 archive
+drwxr-xr-x 2 hermes hermes 4096 Dec  4 02:21 data
+-rw-r--r-- 1 hermes hermes  845 Dec  4 02:10 oct_summary_bad_attempt.txt
+drwxr-xr-x 2 hermes hermes 4096 Dec  4 02:21 scripts
+drwxr-xr-x 2 hermes hermes 4096 Dec  4 02:21 summaries
+-rw------- 1 hermes hermes 3037 Dec  2 03:45 summarize.py
+-rw------- 1 hermes hermes 2404 Dec  2 02:54 zoom_meetings_nov2026.csv
+-rw------- 1 hermes hermes  693 Dec  4 01:48 zoom_meetings_nov2026_summary.bt
+-rw-r--r-- 1 hermes hermes  677 Dec  4 01:52 zoom_meetings_nov2026_summary.txt
+-rw------- 1 hermes hermes 2104 Dec  4 02:06 zoom_meetings_oct2026.csv
+-rw-r--r-- 1 hermes hermes  403 Dec  4 02:11 zoom_meetings_oct2026_summary.txt
+
+--- 4. After step 2 (move + rename CSVs) ---
+Correct: file sizes match the right months (2104 = October, 2404 = November).
+
+$ ls -l /opt/data/reports/data/
+total 8
+-rw------- 1 hermes hermes 2104 Dec  4 02:06 2026-10_zoom_meetings.csv
+-rw------- 1 hermes hermes 2404 Dec  2 02:54 2026-11_zoom_meetings.csv
+
+--- 5. After step 3 (move + rename summaries) ---
+Correct: the first line of each file matches its month, so they were not swapped.
+
+$ head -1 /opt/data/reports/summaries/*
+==> /opt/data/reports/summaries/2026-10_summary.txt <==
+In October 2026 there were 26 Zoom meetings that lasted about 29 hours in total.
+
+==> /opt/data/reports/summaries/2026-11_summary.txt <==
+In November 2026, a total of 30 Zoom meetings were conducted.
+
+--- 6. After step 4 (script + archive) ---
+Correct: final layout, nothing left loose.
+
+$ ls -R /opt/data/reports/
+/opt/data/reports/:
+archive  data  scripts  summaries
+
+/opt/data/reports/archive:
+2026-10_summary_bad_attempt.txt  2026-11_summary_broken.bt
+
+/opt/data/reports/data:
+2026-10_zoom_meetings.csv  2026-11_zoom_meetings.csv
+
+/opt/data/reports/scripts:
+summarize.py
+
+/opt/data/reports/summaries:
+2026-10_summary.txt  2026-11_summary.txt
+
+--- 7. After step 5 (INDEX.txt) ---
+Correct. (Saved in this repo as runs/task2_INDEX.txt.)
+
+
+============================================================
+TASK 3: Compare October and November
+============================================================
+
+--- 1. After step 1 (run the script on both months) ---
+Correct: matches the script output (26/30 meetings, 1720/2020 minutes).
+
+$ head -5 /opt/data/reports/summaries/*_stats.txt
+==> /opt/data/reports/summaries/2026-10_stats.txt <==
+Total Meetings: 26
+Total Minutes: 1720
+Total Attendees: 497
+Total Enrolled: 642
+Overall Attendance Rate: 77.41%
+
+==> /opt/data/reports/summaries/2026-11_stats.txt <==
+Total Meetings: 30
+Total Minutes: 2020
+Total Attendees: 517
+Total Enrolled: 753
+Overall Attendance Rate: 68.66%
+
+--- 2. Comparison, first try ---
+WRONG: "about 5 meetings" and "about 6 meetings" (really 26 and 30), even though
+Hermes had just been told to read the stats files. Hours are also off (really about 29 and 33).
+
+$ cat /opt/data/reports/summaries/2026-10_vs_2026-11.txt
+In October, there were approximately 5 meetings with a total duration of around 30 hours. In November, there were about 6 meetings lasting roughly 35 hours.
+
+--- 3. After I gave Hermes the exact numbers from the stats files ---
+Facts correct, but the line was added twice (duplicate command again).
+
+$ cat /opt/data/reports/summaries/2026-10_vs_2026-11.txt
+In October, there were a total of 26 meetings with approximately 29 hours of total meeting time. In November, the number increased to 30 meetings with roughly 33 hours of total meeting time.
+In October, there were a total of 26 meetings with approximately 29 hours of total meeting time. In November, the number increased to 30 meetings with roughly 33 hours of total meeting time.
+
+--- 4. After sed '2d' ---
+Correct: one line. This time I chose "delete line 2" on purpose, because it is safe even if
+Hermes runs it twice (the second run finds no line 2), unlike '$d' in Task 1.
+
+$ cat /opt/data/reports/summaries/2026-10_vs_2026-11.txt
+In October, there were a total of 26 meetings with approximately 29 hours of total meeting time. In November, the number increased to 30 meetings with roughly 33 hours of total meeting time.
+
+--- 5. Final comparison ---
+Correct: every fact matches both stats files.
+
+$ cat /opt/data/reports/summaries/2026-10_vs_2026-11.txt
+In October, there were a total of 26 meetings with approximately 29 hours of total meeting time. In November, the number increased to 30 meetings with roughly 33 hours of total meeting time.
+The overall attendance rate decreased from approximately 8 out of 10 in October to about 7 out of 10 in November. The College Writing course saw the most significant drop, from about half of enrolled students attending in October to only about 3 out of 10 in November.
+
+
+============================================================
+LESSONS (for the README)
+============================================================
+- Hermes often replies "done" or "saved" when the file is wrong, empty, or unchanged,
+  so every step needs a check over SSH.
+- It writes the literal text \n instead of real line breaks, even after being told not to.
+- It sometimes runs the same command twice (duplicate lines, double deletes).
+  Fix: choose commands that are safe to run twice, like sed '2d'.
+- It guesses numbers instead of reading the script output, even right after reading it.
+  Fix: point it at the exact numbers, or give it the facts to write.
+- Small, single-step messages in a fresh chat (/reset) worked far better than long requests.

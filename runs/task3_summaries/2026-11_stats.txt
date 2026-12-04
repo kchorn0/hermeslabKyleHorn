@@ -1,0 +1,15 @@
+Total Meetings: 30
+Total Minutes: 2020
+Total Attendees: 517
+Total Enrolled: 753
+Overall Attendance Rate: 68.66%
+Intro to Programming Average Attendance: 75.43%
+Statistics I Average Attendance: 85.24%
+Project Management Average Attendance: 88.00%
+College Writing Average Attendance: 28.57%
+Networking Fundamentals Average Attendance: 86.11%
+Courses with less than 50% average attendance: College Writing
+Meetings over 120 minutes:
+Meeting ID: ZM-1012, Course Name: Project Management, Instructor: Dr. Morgan Ellis, Date: 2026-11-10
+Meetings with 0 attendees:
+Meeting ID: ZM-1005, Course Name: Intro to Programming, Instructor: Dr. Avery Lane, Date: 2026-11-04
