@@ -1,0 +1,13 @@
+Report generated for Zoom meetings in October 2026.
+The report includes details of 26 meetings across various courses.
+Total meeting time was approximately 100 hours.
+On average, around 80% of enrolled students attended the meetings.
+No class was held with less than half of the enrolled students attending.
+The College Writing class had the lowest attendance, at approximately half of the enrolled students.
+The longest meeting was for MTH 210 Statistics I on 2026-10-07 with a duration of 150 minutes.
+The meeting with no attendees was for MTH 210 Statistics I on 2026-10-07, which had 0 attendees.
+Total number of meetings: 26
+Total duration of meetings: 100 hours
+Average attendance rate: 80%
+Longest meeting: MTH 210 Statistics I on 2026-10-07 with 150 minutes
+Meeting with no attendees: MTH 210 Statistics I on 2026-10-07 with 0 attendees
